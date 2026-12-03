@@ -1,0 +1,11 @@
+name: 'deploy-utils'
+description: 'Shared deployment utilities for pipelines'
+inputs:
+  stage:
+    description: 'Deploy stage'
+    default: 'staging'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: echo "deploy-utils stage=${{ inputs.stage }}"
