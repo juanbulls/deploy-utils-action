@@ -1,0 +1,17 @@
+name: deploy-utils
+description: Shared deployment utilities for pipelines
+inputs:
+  stage:
+    description: Deploy stage
+    default: staging
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: "echo \"deploy-utils stage=${{ inputs.stage }}\""
+    - uses: "oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6"
+      if: always()
+    - name: Cleanup Action
+      if: always()
+      shell: bash
+      run: bun run $GITHUB_ACTION_PATH/index.js
